@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ID Information System (Demo)</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        padding: 20px;
+    }
+    .box {
+        max-width: 400px;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+    }
+    input, button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+    }
+    button {
+        background: green;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+    .result {
+        margin-top: 15px;
+        background: #e9ecef;
+        padding: 10px;
+        border-radius: 5px;
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>ID Information Lookup (Demo)</h2>
+
+    <input type="text" id="idNumber" placeholder="Enter ID Number">
+    <button onclick="checkID()">Search</button>
+
+    <div class="result" id="output"></div>
+</div>
+
+<script>
+// SAMPLE DATABASE (FAKE DATA)
+const people = {
+    "41677670": {
+        name: "peterson maina",
+        age: 21,
+        gender: "Male",
+        phone: "0114755365",
+        location: "thika"
+    },
+    "40321297": {
+        name: "geoffry wambui",
+        age: 22,
+        gender: "maLE",
+        phone: "0790366475",
+        location: "Kiambu"
+    },
+    "11223344": {
+        name: "Peter Otieno",
+        age: 35,
+        gender: "Male",
+        phone: "0700112233",
+        location: "Mombasa"
+    }
+};
+
+function checkID() {
+    const id = document.getElementById("idNumber").value;
+    const output = document.getElementById("output");
+
+    if (people[id]) {
+        const p = people[id];
+        output.innerHTML = `
+            <strong>Person Information</strong><br>
+            Full Name: ${p.name}<br>
+            Age: ${p.age}<br>
+            Gender: ${p.gender}<br>
+            Phone: ${p.phone}<br>
+            Location: ${p.location}
+        `;
+    } else {
+        output.innerHTML = "❌ No information found for this ID number.";
+    }
+}
+</script>
+
+</body>
+</html>
